@@ -17,9 +17,9 @@ import json
 import os
 import re
 import tempfile
-import tomllib
 import unittest
 import urllib.error
+from importlib.metadata import distribution
 from pathlib import Path
 from unittest import mock
 
@@ -813,12 +813,16 @@ class TestCli(unittest.TestCase):
 
 class TestRepositoryHygiene(unittest.TestCase):
     def test_pyproject_is_valid_pep621(self):
-        data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertEqual(data["project"]["name"], "pubmed-doi-open-access-cli")
-        self.assertEqual(data["project"]["version"], "1.0.0")
-        self.assertEqual(data["project"]["dependencies"], [])
-        self.assertIn(">=3.10", data["project"]["requires-python"])
-        scripts = data["project"]["scripts"]
+        dist = distribution("pubmed-doi-open-access-cli")
+        self.assertEqual(dist.metadata["Name"], "pubmed-doi-open-access-cli")
+        self.assertEqual(dist.version, "1.0.0")
+        self.assertEqual(dist.metadata["Requires-Python"], ">=3.10")
+        self.assertEqual(list(dist.requires or []), [])
+        scripts = {
+            entry.name: entry.value
+            for entry in dist.entry_points
+            if entry.group == "console_scripts"
+        }
         self.assertEqual(scripts["pubmed-oa"], "pubmed_oa.cli:main")
         self.assertEqual(scripts["doi2bib"], "pubmed_oa.cli:doi2bib_main")
 
