@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software in research or teaching, please cite it as below."
+type: software
+title: pubmed-doi-open-access-cli
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/871922384/pubmed-doi-open-access-cli"
+url: "https://jikeyan.cn/tools/doi-pmid-lookup/"
+abstract: >-
+  Zero-dependency Python CLI and library that resolves DOI, PMID and PMCID
+  identifiers into merged bibliographic metadata, exports standards-compliant
+  BibTeX and RIS citations, and discovers legal Open Access links through
+  Crossref, Europe PMC, OpenAlex and DOAJ.
+keywords:
+  - pubmed
+  - doi
+  - pmid
+  - pmcid
+  - bibtex
+  - ris
+  - open-access
+  - europe-pmc
+  - crossref
+  - openalex
+  - biomedical-literature
+  - python-cli
+authors:
+  - name: "Jikeyan Research contributors"

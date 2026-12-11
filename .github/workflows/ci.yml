@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Run offline unit tests
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -m unittest discover -s tests -v
+
+  build:
+    name: Package build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Verify zero runtime dependencies and console scripts
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as archive:
+              metadata = next(n for n in archive.namelist() if n.endswith("METADATA"))
+              text = archive.read(metadata).decode("utf-8")
+              entry = next(n for n in archive.namelist() if n.endswith("entry_points.txt"))
+              entries = archive.read(entry).decode("utf-8")
+
+          requires = [line for line in text.splitlines() if line.startswith("Requires-Dist:")]
+          assert not requires, f"unexpected runtime dependencies: {requires}"
+          assert "pubmed-oa = pubmed_oa.cli:main" in entries
+          assert "doi2bib = pubmed_oa.cli:doi2bib_main" in entries
+          print("wheel OK:", wheel)
+          PY

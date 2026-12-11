@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pubmed-doi-open-access-cli"
+version = "1.0.0"
+description = "Zero-dependency Python CLI & library to resolve DOI/PMID/PMCID metadata, export BibTeX/RIS citations, and search legal Open Access papers via Crossref, Europe PMC & OpenAlex"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Jikeyan Research contributors" }]
+keywords = [
+  "pubmed",
+  "doi",
+  "pmid",
+  "pmcid",
+  "bibtex",
+  "ris",
+  "open-access",
+  "europe-pmc",
+  "crossref",
+  "openalex",
+  "clinical-research",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Healthcare Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Text Processing :: Markup",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://jikeyan.cn/tools/doi-pmid-lookup/"
+Repository = "https://github.com/871922384/pubmed-doi-open-access-cli"
+Changelog = "https://github.com/871922384/pubmed-doi-open-access-cli/releases"
+"Issue Tracker" = "https://github.com/871922384/pubmed-doi-open-access-cli/issues"
+"Open Access tools" = "https://jikeyan.cn/tools/oa-finder/"
+"Europe PMC guide" = "https://jikeyan.cn/guides/europepmc-openalex-search-tips/"
+
+[project.scripts]
+pubmed-oa = "pubmed_oa.cli:main"
+doi2bib = "pubmed_oa.cli:doi2bib_main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pubmed_oa = ["py.typed"]
